@@ -1,6 +1,6 @@
 # Flujos de la red vial
 
-Proyecto final de Métodos Numéricos de la Institución Universitaria Antonio José Camacho.
+Proyecto final de Métodos Numéricos.
 
 El programa calcula el flujo vehicular en una red simulada de cuatro nodos mediante factorización LU con pivoteo parcial. La interfaz muestra el ajuste horario por mínimos cuadrados, la validación numérica y la respuesta de la red a cambios en las entradas.
 
