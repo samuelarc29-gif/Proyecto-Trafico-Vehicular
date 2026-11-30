@@ -1,7 +1,5 @@
-# metodos.py
-# Factorización LU con pivoteo parcial y sustituciones triangulares (solo Python básico).
 
-TOL_RELATIVA = 1e-12  # tolerancia relativa predeterminada, relativa a la escala de la matriz
+TOL_RELATIVA = 1e-12  
 
 
 def _validar_matriz(A):
@@ -37,12 +35,12 @@ def factorizar_lu(A, tol_relativa=TOL_RELATIVA):
         raise ValueError("Matriz singular: todos sus elementos son cero.")
     tol = tol_relativa * escala
 
-    U = [[float(x) for x in fila] for fila in A]      # copia de A
+    U = [[float(x) for x in fila] for fila in A]      
     L = [[0.0] * n for _ in range(n)]
     p = list(range(n))
 
     for k in range(n):
-        # Buscar el pivote de mayor valor absoluto en la columna k
+        
         fila_piv = k
         for i in range(k + 1, n):
             if abs(U[i][k]) > abs(U[fila_piv][k]):
@@ -51,19 +49,19 @@ def factorizar_lu(A, tol_relativa=TOL_RELATIVA):
         if abs(U[fila_piv][k]) < tol:
             raise ValueError(f"Matriz singular: pivote numéricamente nulo en la columna {k}.")
 
-        # Intercambio de filas (también en p y en las columnas ya calculadas de L)
+        
         if fila_piv != k:
             U[k], U[fila_piv] = U[fila_piv], U[k]
             p[k], p[fila_piv] = p[fila_piv], p[k]
             L[k][:k], L[fila_piv][:k] = L[fila_piv][:k], L[k][:k]
 
-        # Eliminación hacia abajo
+        
         for i in range(k + 1, n):
             m = U[i][k] / U[k][k]
             L[i][k] = m
             for j in range(k, n):
                 U[i][j] -= m * U[k][j]
-            U[i][k] = 0.0  # queda exactamente en cero
+            U[i][k] = 0.0  
 
     for i in range(n):
         L[i][i] = 1.0
@@ -117,7 +115,7 @@ def resolver_lu(L, U, p, b):
     return sustitucion_atras(U, y)
 
 
-# ---------------------------------------------------------------- pruebas
+
 def _multiplicar(L, U):
     """Producto de matrices L·U con ciclos básicos."""
     n = len(L)
@@ -170,7 +168,7 @@ if __name__ == "__main__":
     resultados.append(_probar("Prueba 2: requiere intercambio de filas",
                               [[0, 2], [1, 3]], [4, 7], [1, 2]))
 
-    # Prueba 3: debe detectar singularidad (aprobada si lanza ValueError)
+    
     print("\n--- Prueba 3: matriz singular ---")
     try:
         factorizar_lu([[1, 2], [2, 4]])
